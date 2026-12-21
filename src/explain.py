@@ -20,7 +20,7 @@ import pandas as pd
 import shap
 
 from src.compare_models import make_models
-from src.preprocessing import load_data, split_data
+from src.preprocessing import SEED, load_data, split_data
 from src.threshold import OUT_DIR
 
 
@@ -45,6 +45,7 @@ def main():
     imp_train = mean_abs_shap(explainer, Xt_train)
     weights = pd.Series(model.coef_[0], index=Xt_train.columns)
 
+    np.random.seed(SEED)  # beeswarm shuffles dot order randomly; fix it for a reproducible chart
     shap.plots.beeswarm(explainer(Xt_test), show=False, max_display=8)
     plt.title("SHAP values, final logistic regression (test set)")
     plt.tight_layout()
