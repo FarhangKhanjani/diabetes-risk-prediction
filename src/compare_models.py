@@ -6,6 +6,9 @@ evaluation after the model and threshold are chosen.
 Run from the repository root:  python -m src.compare_models
 """
 
+import json
+from pathlib import Path
+
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
@@ -14,6 +17,8 @@ from sklearn.pipeline import Pipeline
 from xgboost import XGBClassifier
 
 from src.preprocessing import SEED, build_preprocessor, load_data, split_data
+
+OUT_DIR = Path(__file__).resolve().parent.parent / "outputs"
 
 
 def make_models():
@@ -39,15 +44,19 @@ def main():
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
     scoring = ["roc_auc", "recall", "precision"]
 
-    rows = []
+    rows, results = [], {}
     for name, pipe in make_models().items():
         scores = cross_validate(pipe, X_train, y_train, cv=cv, scoring=scoring)
         row = {"Model": name}
+        results[name] = {}
         for metric in scoring:
             s = scores[f"test_{metric}"]
             row[metric] = f"{s.mean():.3f} ± {s.std():.3f}"
+            results[name][metric] = {"mean": round(float(s.mean()), 3), "std": round(float(s.std()), 3)}
         rows.append(row)
 
+    OUT_DIR.mkdir(exist_ok=True)
+    (OUT_DIR / "cv_comparison.json").write_text(json.dumps(results, indent=2))
     print("5-fold CV on training set (threshold 0.5 for recall/precision), mean ± std:")
     print(pd.DataFrame(rows).to_string(index=False))
 

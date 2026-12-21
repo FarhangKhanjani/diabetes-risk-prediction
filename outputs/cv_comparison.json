@@ -1,0 +1,44 @@
+{
+  "Logistic Regression": {
+    "roc_auc": {
+      "mean": 0.849,
+      "std": 0.006
+    },
+    "recall": {
+      "mean": 0.589,
+      "std": 0.042
+    },
+    "precision": {
+      "mean": 0.744,
+      "std": 0.058
+    }
+  },
+  "Random Forest": {
+    "roc_auc": {
+      "mean": 0.821,
+      "std": 0.018
+    },
+    "recall": {
+      "mean": 0.593,
+      "std": 0.035
+    },
+    "precision": {
+      "mean": 0.702,
+      "std": 0.057
+    }
+  },
+  "XGBoost": {
+    "roc_auc": {
+      "mean": 0.773,
+      "std": 0.035
+    },
+    "recall": {
+      "mean": 0.584,
+      "std": 0.039
+    },
+    "precision": {
+      "mean": 0.643,
+      "std": 0.04
+    }
+  }
+}
