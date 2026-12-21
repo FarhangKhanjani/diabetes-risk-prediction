@@ -129,3 +129,31 @@ probabilities are not calibrated. The lower precision (0.499 vs 0.535) comes
 from worse ranking (AUC 0.787 vs 0.844), not from the threshold number.
 
 **My final version:**
+
+---
+
+## 10. Why dropping the engineered features made the model easier to explain
+
+**My answer:** tbh im not sure why dropping engineered features helped the model.
+
+**Hint:** the main gain was explainability, not accuracy (CV AUC 0.844 -> 0.849,
+within noise). With engineered features, glucose information sat in four columns
+(Glucose, Glucose_BMI, Age_Glucose, High_Glucose). The model could split the
+credit any way it liked, so some weights came out negative (Age_Glucose -0.38)
+and cancelled others out. The predictions were fine, but no single weight meant
+"how much glucose matters". With one glucose column, its weight (and its SHAP
+value) tells the whole glucose story.
+
+**My final version:**
+
+---
+
+## 11. Reading the SHAP chart: a red dot far right on the Glucose row
+
+**My answer:** far red dots means more impact.
+
+**Hint:** two things are missing: colour and direction. Red = this patient's
+glucose is HIGH. Right of zero = it pushes the risk score UP (left = down).
+So: one patient with high glucose, whose glucose raised their predicted risk a lot.
+
+**My final version:**
