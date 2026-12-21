@@ -68,6 +68,25 @@ def plot_pr_curves(y_train, oof, chosen, path):
     plt.close(fig)
 
 
+def plot_confusion(m, title, path):
+    """2x2 confusion matrix with counts and plain-language labels."""
+    cells = [[m["TP"], m["FN"]], [m["FP"], m["TN"]]]
+    labels = [["caught", "missed"], ["false alarm", "correctly cleared"]]
+    fig, ax = plt.subplots(figsize=(5, 4))
+    ax.imshow([[1, 0], [0, 1]], cmap="Blues", vmin=-0.5, vmax=1.6)
+    for i in range(2):
+        for j in range(2):
+            ax.text(j, i, f"{cells[i][j]}\n{labels[i][j]}", ha="center", va="center", fontsize=12)
+    ax.set_xticks([0, 1], ["Flagged diabetic", "Not flagged"])
+    ax.set_yticks([0, 1], ["Diabetic", "Not diabetic"])
+    ax.set_xlabel("Model says")
+    ax.set_ylabel("Truth")
+    ax.set_title(title, fontsize=10)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
 def main():
     X, y = load_data()
     X_train, X_test, y_train, y_test = split_data(X, y)
@@ -91,6 +110,11 @@ def main():
     OUT_DIR.mkdir(exist_ok=True)
     (OUT_DIR / "figures").mkdir(exist_ok=True)
     plot_pr_curves(y_train, oof, cv_results, OUT_DIR / "figures" / "precision_recall_cv.png")
+    plot_confusion(
+        test_result,
+        f"{final}, threshold {threshold:.3f}, test set ({len(y_test)} patients)",
+        OUT_DIR / "figures" / "confusion_matrix_test.png",
+    )
     results = {
         "recall_target": RECALL_TARGET,
         "cv_on_training_set": cv_results,
