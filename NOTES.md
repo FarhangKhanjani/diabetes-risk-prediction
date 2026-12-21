@@ -100,3 +100,32 @@ are made with cross-validation on the 614 training patients (5 groups: train on
 4, score on 1, rotate). The test set is used once, at the end, for the grade.
 
 **My final version:**
+
+---
+
+## 8. Why the new 87% beats the old 89%
+
+**My answer:** because the new recall is based on a right judgement, because the
+model didn't get any help from test set, so the number is reliable and legit.
+
+**Hint:** correct. Sharper: the model never trained on the test set before
+either; what changed is that no *decision* (threshold, model choice) used it.
+Add the number: 47 of 54 diabetic test patients caught, 37 false alarms.
+
+**My final version:**
+
+---
+
+## 9. Why XGBoost needed threshold 0.023 (logistic regression: 0.22)
+
+**My answer:** threshold of 0.02 is a very low number, so basically it will have
+a lower precision i would guess.
+
+**Hint:** both models flagged a similar number of training patients at their
+thresholds (XGBoost 365 of 614, logistic regression 340). So a low threshold
+does not by itself mean "flags everyone". It means XGBoost gives many diabetic
+patients very low probabilities: its "2%" is not a real 2% risk. Its
+probabilities are not calibrated. The lower precision (0.499 vs 0.535) comes
+from worse ranking (AUC 0.787 vs 0.844), not from the threshold number.
+
+**My final version:**
