@@ -1,0 +1,102 @@
+# My learning notes
+
+How to use this: under each topic, "My answer" is what I said in the session,
+word for word. "Hint" is the feedback. "My final version" is for me to write,
+in my own words, ending with "...which here means [number] patients".
+Reread this file at the start of each session.
+
+---
+
+## 1. Lowering the threshold (0.5 -> 0.2)
+
+**My answer:** lowering the threshold catches more false alarms but increase
+the chance to detect all the disease. / if the probability of having the
+disease is more than 20 percent then we label it disease.
+
+**Hint:** it *produces* false alarms (it does not "catch" them), and it raises
+the *share* of diabetic patients found, not "all" of them. Numbers (logistic
+regression, test set): caught 49 of 55, missed 6, false alarms 46.
+
+**My final version:**
+
+---
+
+## 2. Why choosing 0.2 on the test set makes 89% too optimistic
+
+**My answer:** (I first answered what a low threshold does, not this.)
+
+**Hint:** the model was never trained on the test set. But a *decision* (which
+threshold) was made by looking at test results, so the test set is no longer
+an unseen check. Exam analogy. 0.3 -> 0.2 moved recall 41 -> 49 patients;
+some of that is luck about these 154 patients. Round 3 shows this with numbers.
+
+**My final version:**
+
+---
+
+## 3. Confusion matrix and the three metrics
+
+**My answer:** recall was true positive (how many diabetic the model caught).
+Healthy patient flagged as diabetic = false positive.
+Precision = of the patients we flagged, how many really have diabetes.
+
+**Hint:** recall is a *share* (TP / all diabetic), not the TP count.
+Specificity = of the healthy patients, how many we correctly cleared.
+Apply it: precision 0.516 means about half of the flagged list (49 of 95)
+really has diabetes, so a doctor gets roughly one false alarm per two follow-ups.
+
+**My final version:**
+
+---
+
+## 4. AUC
+
+**My answer:** recall depends on threshold but AUC doesn't. / it shows the model
+doesn't work randomly; most diabetic patients had higher score.
+
+**Hint:** "higher than whom?" Pick a random diabetic and a random *healthy*
+patient; AUC = how often the diabetic one gets the higher score.
+Logistic regression 0.818 -> about 82% of such pairs ranked correctly.
+
+**My final version:**
+
+---
+
+## 5. Logistic regression vs Random Forest vs XGBoost
+
+**My answer:** (asked whether they use backprop: all classic ML, not deep learning)
+
+**Hint:** LR = weighted sum squashed to a probability (uses gradients, no layers,
+so no backprop). RF = many independent trees that vote (no gradients).
+XGBoost = trees built one after another, each fitted to the gradient of the
+current errors.
+
+**My final version:**
+
+---
+
+## 6. The cleaning-order bug (clip before impute)
+
+**My answer:** in logistic regression it weighs up the model and basically make
+the model biased for the glucose unnecessarily rather than tree which has only
+one yes/no answer.
+
+**Hint:** old order clipped first, so glucose 0 became 41.5 and was never
+replaced by the median (117). Fix: zeros -> missing -> median -> clip.
+LR multiplies the value by a weight, so a fake 41.5 pushes the score hard
+towards "healthy". A tree only asks which side of "Glucose < 50?" it falls.
+Result: LR AUC 0.830 -> 0.844 after the fix; trees barely changed.
+
+**My final version:**
+
+---
+
+## 7. Why model comparison never uses the test set
+
+**My answer:** I don't know.
+
+**Hint:** choosing a model is a decision, like choosing a threshold. Decisions
+are made with cross-validation on the 614 training patients (5 groups: train on
+4, score on 1, rotate). The test set is used once, at the end, for the grade.
+
+**My final version:**
