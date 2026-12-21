@@ -157,3 +157,19 @@ glucose is HIGH. Right of zero = it pushes the risk score UP (left = down).
 So: one patient with high glucose, whose glucose raised their predicted risk a lot.
 
 **My final version:**
+
+---
+
+## 12. Is precision 0.57 "bad"? (decision: keep the 85% recall target)
+
+**My answer:** but still the precision is really low. 36 out of 64 is bad.
+
+**Hint:** 36 and 64 are both *healthy* patients (36 false alarms, 64 correctly
+cleared), so 64 of 100 is specificity (0.64). Precision is 47 of 83 flagged
+(0.57). Random flagging would give 0.35. Cross-validated trade-off on the
+training set: recall 85% -> precision 0.56; 75% -> 0.65 but 21 more diabetic
+patients missed (of 214). No threshold gets high precision without missing many
+more patients; that is the limit of these 8 measurements. I kept 85% because in
+screening a missed patient costs more than a follow-up test.
+
+**My final version:**
