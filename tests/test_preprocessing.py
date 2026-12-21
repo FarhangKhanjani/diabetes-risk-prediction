@@ -45,3 +45,10 @@ def test_test_data_uses_training_statistics():
     pipe = build_preprocessor().fit(train)
     out = pipe.transform(test)
     assert out.iloc[0]["Glucose"] == train.loc[train["Glucose"] > 0, "Glucose"].median()
+
+
+def test_engineered_features_are_off_by_default():
+    X = make_train()
+    assert list(build_preprocessor().fit_transform(X).columns) == list(X.columns)
+    with_feats = build_preprocessor(engineered_features=True).fit_transform(X)
+    assert "Glucose_BMI" in with_feats.columns

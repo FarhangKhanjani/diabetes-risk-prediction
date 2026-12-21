@@ -2,38 +2,38 @@
   "recall_target": 0.85,
   "cv_on_training_set": {
     "Logistic Regression": {
-      "threshold": 0.2233,
+      "threshold": 0.2451,
       "TP": 182,
       "FN": 32,
-      "FP": 158,
-      "TN": 242,
+      "FP": 141,
+      "TN": 259,
       "recall": 0.85,
-      "precision": 0.535,
-      "specificity": 0.605,
-      "auc": 0.844
+      "precision": 0.563,
+      "specificity": 0.647,
+      "auc": 0.848
     },
     "XGBoost": {
-      "threshold": 0.0225,
+      "threshold": 0.0184,
       "TP": 182,
       "FN": 32,
-      "FP": 183,
-      "TN": 217,
+      "FP": 194,
+      "TN": 206,
       "recall": 0.85,
-      "precision": 0.499,
-      "specificity": 0.542,
-      "auc": 0.787
+      "precision": 0.484,
+      "specificity": 0.515,
+      "auc": 0.775
     }
   },
   "final_model": "Logistic Regression",
   "test_set_once": {
-    "threshold": 0.2233,
+    "threshold": 0.2451,
     "TP": 47,
     "FN": 7,
-    "FP": 37,
-    "TN": 63,
+    "FP": 36,
+    "TN": 64,
     "recall": 0.87,
-    "precision": 0.56,
-    "specificity": 0.63,
+    "precision": 0.566,
+    "specificity": 0.64,
     "auc": 0.809
   }
 }

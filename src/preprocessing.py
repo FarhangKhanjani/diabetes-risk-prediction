@@ -5,7 +5,9 @@ Order of the cleaning steps matters:
 1. Zeros that are medically impossible (e.g. glucose = 0) are marked missing.
 2. Missing values are filled with the training-set median.
 3. Outliers are clipped to IQR limits learned from the training set.
-4. Interaction features are added.
+4. (Optional, off by default) interaction features are added. Tested with
+   5-fold CV on the training set: logistic regression without them scored
+   AUC 0.849 vs 0.844 with them, so the final model does not use them.
 
 Marking zeros as missing must happen before clipping. Otherwise clipping
 raises a zero to the lower limit (e.g. glucose 0 -> 41.5), and it is no
@@ -81,14 +83,19 @@ def add_features(X):
     return X
 
 
-def build_preprocessor(scale=False):
-    """Cleaning steps as one Pipeline. Set scale=True for logistic regression."""
+def build_preprocessor(scale=False, engineered_features=False):
+    """Cleaning steps as one Pipeline.
+
+    scale=True for logistic regression. engineered_features=True adds the
+    interaction features (kept only to reproduce the comparison).
+    """
     steps = [
         ("zeros_to_nan", FunctionTransformer(zeros_to_nan)),
         ("impute_median", SimpleImputer(strategy="median").set_output(transform="pandas")),
         ("clip_outliers", IQRClipper()),
-        ("add_features", FunctionTransformer(add_features)),
     ]
+    if engineered_features:
+        steps.append(("add_features", FunctionTransformer(add_features)))
     if scale:
-        steps.append(("scale", StandardScaler()))
+        steps.append(("scale", StandardScaler().set_output(transform="pandas")))
     return Pipeline(steps)
